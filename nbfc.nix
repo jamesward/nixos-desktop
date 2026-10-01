@@ -78,10 +78,11 @@ in
 
   boot.kernelModules = [ "ec_sys" ];
   # fan_control=1 lets the ExecStopPost fallback write "level auto" to
-  # /proc/acpi/ibm/fan if NBFC's own reset hooks don't run.
+  # /proc/acpi/ibm/fan if NBFC's own reset hooks don't run. experimental=1
+  # was previously set in hardware-configuration.nix; kept for parity.
   boot.extraModprobeConfig = ''
     options ec_sys write_support=1
-    options thinkpad_acpi fan_control=1
+    options thinkpad_acpi experimental=1 fan_control=1
   '';
 
   environment.systemPackages = [ nbfcP1 ];
@@ -110,11 +111,15 @@ in
     };
   };
 
-  # Vitals is patched (patches/vitals-nbfc-fans.patch, applied in
-  # configuration.nix) to read fan speeds from `nbfc status` instead of the
-  # thinkpad hwmon fan*_input files, which race NBFC on EC selector 0x31.
-  # Keep the fan display enabled; the original hot-sensors (with
-  # __fan_avg__) in configuration.nix apply unchanged.
+  # Vitals is patched (patches/vitals-nbfc-fans.patch) to read fan speeds from
+  # `nbfc status` instead of the thinkpad hwmon fan*_input files, which race
+  # NBFC on EC selector 0x31. Keep the fan display enabled; the panel shows the
+  # "CPU fan" and "Auxiliary fan" readings (hot-sensors in configuration.nix).
+  home-manager.users.jw.home.packages = [
+    (pkgs.gnomeExtensions.vitals.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ./patches/vitals-nbfc-fans.patch ];
+    }))
+  ];
   home-manager.users.jw.dconf.settings."org/gnome/shell/extensions/vitals" = {
     show-fan = true;
   };

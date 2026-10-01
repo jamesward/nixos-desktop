@@ -8,7 +8,6 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ./nbfc.nix
       <home-manager/nixos>
     ];
 
@@ -112,9 +111,6 @@
   services.avahi.enable = true;
   services.avahi.nssmdns4 = true;
 
-# Doesn't seem to do much
-#  services.throttled.enable = true;
-
 #  sound.enable = true;
 #  hardware.pulseaudio.enable = false;
   hardware.bluetooth.enable = false;
@@ -163,14 +159,12 @@
       pkgs.maven
       pkgs.jdk25
       pkgs.gnome-tweaks
-      # Patched to read ThinkPad fan speeds from NBFC (see nbfc.nix).
-      (pkgs.gnomeExtensions.vitals.overrideAttrs (old: {
-        patches = (old.patches or [ ]) ++ [ ./patches/vitals-nbfc-fans.patch ];
-      }))
+      # Vitals (patched to read fans from NBFC) is added by nbfc.nix.
       pkgs.gnomeExtensions.dash-to-panel
       pkgs.unstable.kiro
       pkgs.unstable.kiro-cli-unwrapped
-      pkgs.unstable.jetbrains.idea
+#      pkgs.unstable.jetbrains.idea
+      pkgs.unstable.intellij-idea
 #      pkgs.unstable.httptap
       pkgs.unstable.claude-code
 #      pkgs.unstable.pack
@@ -284,7 +278,7 @@
           "org.gnome.Terminal.desktop"
           "org.gnome.Nautilus.desktop"
           "google-chrome.desktop"
-          "idea-ultimate.desktop"
+          "intellij-idea.desktop"
         ];
       };
       "org/gnome/shell/extensions/dash-to-panel" = {
@@ -296,7 +290,9 @@
           "_processor_frequency_"
           "_processor_usage_"
           "_memory_usage_"
-          "__fan_avg__"
+          # Fan readings come from NBFC via the patched Vitals (see nbfc.nix).
+          "_fan_cpu_fan_"
+          "_fan_auxiliary_fan_"
           "_temperature_thinkpad_cpu_"
         ];
       };

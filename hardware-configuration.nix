@@ -6,16 +6,15 @@
 {
   imports =
     [ (modulesPath + "/installer/scan/not-detected.nix")
+      # Hand-maintained, ThinkPad P1 Gen 3 (20THCTO1WW) specific:
+      ./nbfc.nix         # dual-fan control (EC via NBFC) + NBFC-aware Vitals
+      ./power-limit.nix  # hold PL1 at 45 W (firmware's no-DPTF fallback cycles 35/15 W)
     ];
 
   boot.initrd.availableKernelModules = [ "xhci_pci" "nvme" "usb_storage" "sd_mod" "rtsx_pci_sdmmc" "thinkpad_acpi" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
-  boot.kernelParams = [
-    "intel_pstate=no_hwp"
-  ];
   boot.extraModulePackages = [ ];
-  boot.extraModprobeConfig = "options thinkpad_acpi experimental=1 fan_control=1";
 
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/b8404c75-407c-458f-8aae-07acf949c288";

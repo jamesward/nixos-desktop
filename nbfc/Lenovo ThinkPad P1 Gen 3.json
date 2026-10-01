@@ -135,8 +135,12 @@
       "Sensors": ["@CPU"],
       "TemperatureAlgorithmType": "Max",
       "TemperatureThresholds": [
-        { "UpThreshold": 74, "DownThreshold": 0,  "FanSpeed": 0.0 },
-        { "UpThreshold": 88, "DownThreshold": 62, "FanSpeed": 99.0 },
+        { "UpThreshold": 64, "DownThreshold": 0,  "FanSpeed": 0.0 },
+        { "UpThreshold": 69, "DownThreshold": 55, "FanSpeed": 14.285714 },
+        { "UpThreshold": 74, "DownThreshold": 60, "FanSpeed": 28.571429 },
+        { "UpThreshold": 80, "DownThreshold": 64, "FanSpeed": 57.142857 },
+        { "UpThreshold": 84, "DownThreshold": 70, "FanSpeed": 71.428571 },
+        { "UpThreshold": 88, "DownThreshold": 75, "FanSpeed": 99.0 },
         { "UpThreshold": 95, "DownThreshold": 85, "FanSpeed": 100.0 }
       ],
       "FanSpeedPercentageOverrides": [
