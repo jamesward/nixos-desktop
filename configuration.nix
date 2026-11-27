@@ -418,6 +418,11 @@
     linux-firmware
     enchant
     (aspellWithDicts (dicts: with dicts; [ en ]))
+    # GStreamer plugins so GNOME apps can read MP4/H.264/AAC media
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-good
+    gst_all_1.gst-plugins-bad
+    gst_all_1.gst-libav
   ];
 
   environment.defaultPackages = [ ];
