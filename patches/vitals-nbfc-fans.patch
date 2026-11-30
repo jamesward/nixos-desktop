@@ -1,14 +1,8 @@
+diff --git a/sensors.js b/sensors.js
+index 05aa0ae..0c1aff1 100644
 --- a/sensors.js
 +++ b/sensors.js
-@@ -26,6 +26,7 @@
- 
- import GLib from 'gi://GLib';
- import GObject from 'gi://GObject';
-+import Gio from 'gi://Gio';
- import * as SubProcessModule from './helpers/subprocess.js';
- import * as FileModule from './helpers/file.js';
- import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
-@@ -130,7 +131,54 @@
+@@ -165,7 +165,54 @@ export const Sensors = GObject.registerClass({
          }
      }
  
@@ -56,14 +50,14 @@
 +        });
 +    }
 +
-     _queryTempVoltFan(callback, type) {
+     _queryTempVoltFan(callback, type, wantedKeys) {
 +        if (type == 'fan')
 +            this._queryNbfcFans(callback);
 +
-         for (let label in this._tempVoltFanSensors[type]) {
-             let sensor = this._tempVoltFanSensors[type][label];
- 
-@@ -995,6 +1043,10 @@
+         let readAll = !wantedKeys ||
+             wantedKeys.has('__' + type + '_avg__') ||
+             wantedKeys.has('__' + type + '_min__') ||
+@@ -1131,6 +1178,10 @@ export const Sensors = GObject.registerClass({
                  if (!('input' in obj))
                      continue;
  
