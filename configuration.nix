@@ -374,6 +374,10 @@
     };
   };
 
+  # Let user sessions (and so rootless Docker) use the cpuset cgroup controller, so `docker run --cpuset-cpus`
+  # works. easyracer's agent benchmark pins its workspaces to a set of cores with it.
+  systemd.services."user@".serviceConfig.Delegate = "cpu cpuset io memory pids";
+
   environment.gnome.excludePackages = (with pkgs; [
     gnome-tour
     gnome-connections
