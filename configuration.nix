@@ -139,6 +139,7 @@
       packageOverrides = pkgs: {
         unstable = import <nixos-unstable> {
           config = config.nixpkgs.config;
+          overlays = [ (import ./overlays/kiro-cli-unwrapped.nix) ];
         };
         bashGitPrompt = (import ./bash-git-prompt.nix);
       };
